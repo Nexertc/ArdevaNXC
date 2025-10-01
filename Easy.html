@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tebak Gambar Keren</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        text-align: center;
+        margin: 0;
+        background: linear-gradient(270deg, #0033ff, #0033ff, #0600ab, #00033d );
+        background-size: 800% 800%;
+        animation: bgMove 15s ease infinite;
+        color: white;
+        min-height: 100vh;
+        position: relative;
+        top: 10vh;
+    }
+    
+    .container{
+      background-color: none;
+      height: 30vw;
+      width:100%;
+      display: flex;
+      margin-bottom: 5vw;
+      gap: 45vw;
+      position: relative;
+      right: 67vw;
+      bottom: 17vw;
+    }
+    .container2{
+      background-color: none;
+      height: 30vw;
+      width:70%;
+      padding: 4vw;
+      position: relative;
+      text-align: justify;
+      border: 0.5vw solid gold;
+      border-radius: 2vw;
+      align-content: center;
+    }
+    .container3{
+      background-color: none;
+      height: 60vw;
+      width:100%;
+      display: flex;
+      margin-bottom: 5vw;
+      position: relative;
+      bottom: 14vw;
+      flex-direction: column;
+      align-items: center;
+    }
+    @keyframes bgMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    h2 {
+        font-size: 5vw;
+        margin-top: 3vh;
+        text-shadow: 0 0.5vh 1vh rgba(0,0,0,0.4);
+    }
+    #score, #timer, #level {
+        font-size: 3vw;
+        margin: 1vh;
+        padding: 1vh 2vw;
+        border-radius: 2vh;
+        background: rgba(0,0,0,0.3);
+        display: inline-block;
+    }
+    #petunjuk {
+        font-size: 4vw;
+        margin: 2vh 0;
+        text-shadow: 0 0.5vh 1vh rgba(0,0,0,0.4);
+        margin: 3vw;
+    }
+    #lives{
+      position: relative;
+      bottom: 10vw;
+      right: 32vw;
+    }
+    .gambar-container {
+        margin-bottom: 2vh;
+        animation: bounceIn 0.8s ease;
+    }
+    .gambar {
+        width: 50vw;
+        height: auto;
+        filter: blur(15px);
+        transition: filter 0.5s ease, transform 0.3s ease;
+        border-radius: 2vh;
+        box-shadow: 0 1vh 2vh rgba(0,0,0,0.5);
+    }
+    .gambar:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 2vh rgba(255,255,255,0.8);
+    }
+    @keyframes bounceIn {
+        0% { transform: scale(0.8); opacity: 0; }
+        60% { transform: scale(1.05); opacity: 1; }
+        100% { transform: scale(1); }
+    }
+    .status {
+        font-size: 3vw;
+        padding: 1vh 2vw;
+        border-radius: 1vh;
+        margin-top: 1vh;
+        display: inline-block;
+        background: none;
+        height: 7vw;
+        width: 35vw;
+        align-content: center;
+    }
+    
+    .benar { background: rgba(0,255,0,0.3); }
+    .salah { background: rgba(255,0,0,0.3); }
+    .habis { background: rgba(255,255,0,0.3); }
+    .input-area {
+        margin-top: 2vh;
+    }
+    input {
+        padding: 3vw;
+        width: 60%;
+        font-size: 4vw;
+        border-radius: 2vw;
+        border: none;
+        outline: none;
+        box-shadow: 0 0.5vh 1vh rgba(0,0,0,0.3);
+        height: 20vw;
+    }
+    button {
+        padding: 3vw;
+        font-size: 4vw;
+        cursor: pointer;
+        background: gold;
+        color: white;
+        border: none;
+        border-radius: 2vw;
+        width: 66%;
+        margin-top: 4vw;
+        box-shadow: 0 0.5vh 1vh rgba(0,0,0,0.3);
+        transition: transform 0.2s ease;
+    }
+    button:hover {
+        transform: scale(1.05);
+    }
+    #startScreen {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background: rgba(0,0,0,0.6);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+        
+    }
+    #startScreen h1 {
+        font-size: 6vw;
+        margin-bottom: 2vh;
+        text-shadow: 0 0.5vh 1vh rgba(0,0,0,0.6);
+    }
+    .btn1{
+     padding: 3vw;
+        font-size: 4vw;
+        cursor: pointer;
+        background: gold;
+        color: white;
+        border: none;
+        border-radius: 2vw;
+        width: 83%;
+        height: 10vw;
+        margin-top: 4vw;
+        box-shadow: 0 0.5vh 1vh rgba(0,0,0,0.3);
+        transition: transform 0.2s ease;
+    }
+    @media(min-width:1024px){
+      body{
+        top: 20vh;
+        min-height: 150vh;
+      }
+      #lives{
+        font-size: 5vw;
+      }
+    }
+</style>
+</head>
+<body>
+<div id="lives">❤️ ❤️ ❤️ ❤️ ❤️</div>
+<div id="startScreen">
+  <div class="container3">
+    <h1>🎯 Mini Games 🎯</h1>
+    <div class="container2">
+      Game ini menebak menggubakan tulisan keyboard jadi anda harus benar benar menulis sesuai dengan huruf yang benar dan sesuai dengan tebakannya itu.
+    </div>
+    <button onclick="mulaiGame()">Mulai Game</button>
+    <button onclick="window.location.href='index.html'">Kembali</button>
+    </div>
+</div>
+
+<h2>🎯 Mini Games 🎯</h2>
+<div id="score">Skor: 0</div>
+<div id="level">Level: 1</div>
+<div id="timer">Waktu: 10</div>
+<p id="petunjuk"></p>
+
+
+
+<div id="status" class="status"></div>
+
+<div class="input-area">
+    <input type="text" id="jawaban" placeholder="Tulis tebakan kamu" disabled>
+    <button onclick="cekJawaban()" disabled id="btnTebak">Tebak!</button>
+</div>
+
+<audio id="benarSound" src="https://assets.mixkit.co/sfx/download/mixkit-video-game-win-2016.wav"></audio>
+<audio id="salahSound" src="https://assets.mixkit.co/sfx/download/mixkit-player-losing-or-failing-2042.wav"></audio>
+
+<script>
+    const daftarSoal = [
+{ petunjuk: "Lapisan udara yang melindungi bumi dari radiasi ultraviolet", jawaban: "ozon" },
+{ petunjuk: "Ibukota negara yang terkenal dengan menara miringnya", jawaban: "Pisa" },
+{ petunjuk: "Logam cair pada suhu kamar yang digunakan pada termometer", jawaban: "raksa" },
+{ petunjuk: "Ilmu yang mempelajari peta dan pemetaan", jawaban: "kartografi" },
+{ petunjuk: "Mata uang resmi Jepang", jawaban: "yen" },
+{ petunjuk: "Batuan keras yang terbentuk dari magma yang membeku", jawaban: "batu beku" },
+{ petunjuk: "Bagian otak yang mengatur keseimbangan tubuh", jawaban: "serebelum" },
+{ petunjuk: "Bintang terdekat dari bumi", jawaban: "matahari" },
+{ petunjuk: "Hewan tercepat di darat", jawaban: "cheetah" },
+{ petunjuk: "Pulau yang dikenal sebagai 'Dewata' di Indonesia", 
+jawaban: "Bali" },
+{ petunjuk: "Ilmuwan yang menemukan hukum gravitasi", jawaban: "isaac newton" },
+{ petunjuk: "Planet terbesar di tata surya", jawaban: "jupiter" },
+{ petunjuk: "Laut yang memisahkan benua Asia dan Afrika", jawaban: "laut merah" },
+{ petunjuk: "Fenomena saat air laut naik ke daratan karena gelombang besar", jawaban: "tsunami" },
+{ petunjuk: "Zat yang memberi warna hijau pada daun dan berperan dalam fotosintesis", jawaban: "klorofil" },
+{ petunjuk: "Negara yang dijuluki 'Negeri Tirai Bambu'", jawaban: "cina" },
+{ petunjuk: "Lensa yang digunakan untuk memperbesar objek kecil", jawaban: "mikroskop" },
+{ petunjuk: "Gunung tertinggi di dunia", jawaban: "everest" },
+{ petunjuk: "Jenis energi yang berasal dari panas dalam bumi", jawaban: "geotermal" },
+{ petunjuk: "Proses penguraian sampah organik menjadi pupuk alami", jawaban: "kompos" },
+{ petunjuk: "Cairan berwarna kuning di dalam tubuh yang membantu pencernaan lemak", jawaban: "empedu" },
+{ petunjuk: "Alat yang digunakan untuk mengukur kekuatan gempa", jawaban: "seismograf" },
+{ petunjuk: "Nama galaksi tempat bumi berada", jawaban: "bima sakti" },
+{ petunjuk: "Benda langit yang berekor dan mengorbit matahari", jawaban: "komet" },
+{ petunjuk: "Tumbuhan yang hanya mekar satu kali setiap 12 tahun", jawaban: "bunga bangkai" },
+{ petunjuk: "Bahan bakar fosil yang berasal dari sisa tumbuhan purba", jawaban: "batubara" },
+{ petunjuk: "Organ tubuh yang berfungsi menyaring darah dari racun", jawaban: "ginjal" },
+{ petunjuk: "Gunung berapi aktif yang terkenal di Pulau Jawa", jawaban: "merapi" },
+{ petunjuk: "Bagian tumbuhan yang berfungsi menyerap air dan mineral dari tanah", jawaban: "akar" },
+{ petunjuk: "Proses perpindahan panas melalui zat padat", jawaban: "konduksi" },
+{ petunjuk: "Batuan cair panas yang keluar dari gunung berapi saat erupsi", jawaban: "lava" },
+{ petunjuk: "Ilmu yang mempelajari pergerakan bintang, planet, dan benda langit lainnya", jawaban: "astronomi" },
+{ petunjuk: "Jaringan pada tumbuhan yang mengangkut air dari akar ke daun", jawaban: "xilem" },
+{ petunjuk: "Pulau terbesar di Indonesia", jawaban: "Kalimantan" },
+{ petunjuk: "Gas yang dibutuhkan makhluk hidup untuk bernapas", jawaban: "oksigen" },
+{ petunjuk: "Proses perubahan air menjadi uap akibat panas", jawaban: "evaporasi" },
+{ petunjuk: "Nama samudra yang terletak di antara Amerika dan Asia", jawaban: "Samudra Pasifik" },
+{ petunjuk: "Benda langit yang mengorbit planet dan bukan bintang", jawaban: "satelit alami" },
+{ petunjuk: "Fenomena alam ketika bulan menutupi cahaya matahari", jawaban: "gerhana matahari" },
+{ petunjuk: "Organ tubuh manusia yang berfungsi memompa darah", jawaban: "jantung" },
+  { petunjuk: "Hewan berkaki empat yang mengeluarkan susu dan suka memakan rumput", jawaban: "sapi" },
+  { petunjuk: "Buah berwarna merah dengan biji di dalamnya", jawaban: "apel" },
+  { petunjuk: "Kendaraan besar yang digunakan untuk mengangkut banyak penumpang", jawaban: "bus" },
+  { petunjuk: "Benda di langit yang muncul di malam hari dan memantulkan cahaya matahari", jawaban: "bulan" },
+  { petunjuk: "Minuman panas yang berasal dari biji kopi", jawaban: "kopi" },
+  { petunjuk: "Hewan yang mampu berubah warna untuk berkamuflase", jawaban: "bunglon" },
+    { petunjuk: "Bangunan terkenal di Paris yang berbentuk menara besi", jawaban: "menara eiffel" },
+    { petunjuk: "Bunga nasional Jepang yang mekar di musim semi", jawaban: "sakura" },
+    { petunjuk: "Hewan mamalia laut terbesar di dunia", jawaban: "paus biru" },
+    { petunjuk: "Alat musik tiup dari kayu yang sering dipakai dalam orkestra", jawaban: "seruling" },
+
+
+    { petunjuk: "Fenomena cahaya berwarna-warni di langit kutub", jawaban: "aurora" },
+    { petunjuk: "Hewan purba yang pernah hidup di zaman es dan mirip gajah", jawaban: "mamoth" },
+    { petunjuk: "Bangunan kuno yang menjadi makam para Firaun di Mesir", jawaban: "piramida" },
+    { petunjuk: "Alat navigasi kuno yang menggunakan bintang untuk menentukan arah", jawaban: "astrolab" },
+    { petunjuk: "Batu permata hijau yang sering digunakan dalam perhiasan", jawaban: "zamrud" },
+    { petunjuk: "Burung tercepat di dunia saat menyelam", jawaban: "elang peregrine" },
+    { petunjuk: "Bintang paling terang di langit malam setelah matahari", jawaban: "sirius" },
+    { petunjuk: "Benda langit yang mengorbit planet dan memantulkan cahaya matahari", jawaban: "satelit alam" },
+    { petunjuk: "Senjata tradisional Jepang yang digunakan para samurai", jawaban: "katana" },
+    { petunjuk: "Gunung berapi yang meletus pada tahun 1883 di Indonesia", jawaban: "krakatau" },
+    { petunjuk: "Hewan berkaki empat yang bersuara 'meong'", jawaban: "kucing" },
+    { petunjuk: "Buah berwarna kuning yang rasanya manis", jawaban: "pisang" },
+    { petunjuk: "Benda kuno yang digunakan untuk menulis sebelum ada pensil dan bolpoin", jawaban: "pena bulu" },
+    { petunjuk: "Hewan nokturnal yang dapat memutar kepalanya hampir 270 derajat", jawaban: "burung hantu" },
+    { petunjuk: "Bangunan bersejarah yang dibangun sebagai makam di India", jawaban: "taj mahal" },
+    { petunjuk: "Bunga yang mekar hanya di malam hari dan terkenal harum", jawaban: "kembang malam" },
+    { petunjuk: "Fenomena alam ketika bulan menutupi matahari", jawaban: "gerhana matahari" },
+    { petunjuk: "Hewan purba yang pernah menjadi reptil terbesar di bumi", jawaban: "dinosaurus" },
+    { petunjuk: "Benda navigasi yang menunjukkan arah utara", jawaban: "kompas" },
+    { petunjuk: "Gunung berapi aktif tertinggi di Indonesia", jawaban: "gunung kerinci" },
+    { petunjuk: "Ikan yang dapat mengembungkan tubuhnya untuk melindungi diri", jawaban: "ikan buntal" },
+    { petunjuk: "Benua yang hampir seluruhnya tertutup es", jawaban: "antartika" },
+    { petunjuk: "Kendaraan beroda dua yang digerakkan dengan mengayuh", jawaban: "sepeda" },
+    { petunjuk: "Benda di langit yang bersinar di siang hari", jawaban: "matahari" },
+    { petunjuk: "Hewan laut yang memiliki delapan lengan", jawaban: "gurita" }
+    ];
+
+let soal, skor = 0, waktu, timerInterval;
+let level = 1;
+let nyawa = 5;
+
+function mulaiGame() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("jawaban").disabled = false;
+    document.getElementById("btnTebak").disabled = false;
+    skor = 0;
+    level = 1;
+    nyawa = 5;
+    updateUI();
+    soalBaru();
+}
+
+function updateUI() {
+    document.getElementById("level").textContent = "Level: " + level;
+    document.getElementById("score").textContent = "Skor: " + skor;
+
+    let hearts = "";
+    for (let i = 0; i < nyawa; i++) {
+        hearts += "❤️ ";
+    }
+    document.getElementById("lives").innerHTML = hearts.trim();
+}
+
+function soalBaru() {
+    if (level > daftarSoal.length) {
+        alert("🎉 Selamat! Semua level selesai!");
+        return;
+    }
+
+    soal = daftarSoal[level - 1]; 
+    document.getElementById("petunjuk").textContent = soal.petunjuk;
+    document.getElementById("jawaban").value = "";
+    setStatus("");
+    startTimer();
+}
+
+function setStatus(pesan, kelas = "") {
+    let statusDiv = document.getElementById("status");
+    statusDiv.innerHTML = pesan;
+    statusDiv.className = "status " + kelas;
+}
+
+function startTimer() {
+    clearInterval(timerInterval);
+    waktu = 10; 
+    document.getElementById("timer").textContent = "Waktu: " + waktu;
+    timerInterval = setInterval(() => {
+        waktu--;
+        document.getElementById("timer").textContent = "Waktu: " + waktu;
+        if (waktu <= 0) {
+            clearInterval(timerInterval);
+            document.getElementById("salahSound").play();
+            nyawa--;
+            updateUI();
+
+            if (nyawa <= 0) {
+                gameOver();
+                return;
+            }
+
+            setStatus(
+                `❌ Waktu habis! <br>
+                <div class="container"><br>
+                    <div class="btn1" onclick="ulangiSoal()">Ulangi Soal</div>
+                    <div class="btn1" onclick="lanjutSoal()">Lanjut</div>
+                </div>`,
+                "habis"
+            );
+
+            document.getElementById("jawaban").disabled = true;
+            document.getElementById("btnTebak").disabled = true;
+        }
+    }, 1000);
+}
+
+function ulangiSoal() {
+    document.getElementById("jawaban").disabled = false;
+    document.getElementById("btnTebak").disabled = false;
+    setStatus("");
+    soalBaru();
+}
+
+function lanjutSoal() {
+    document.getElementById("jawaban").disabled = false;
+    document.getElementById("btnTebak").disabled = false;
+    level++;
+    updateUI();
+    soalBaru();
+}
+
+function cekJawaban() {
+    let jawabanUser = document.getElementById("jawaban").value.toLowerCase().trim();
+
+    if (jawabanUser === soal.jawaban) {
+        document.getElementById("benarSound").play();
+        skor++;
+        updateUI();
+
+        setStatus("✅ Benar! Jawabannya adalah " + soal.jawaban, "benar");
+        clearInterval(timerInterval);
+
+        setTimeout(() => {
+            level++;
+            updateUI();
+            soalBaru();
+        }, 1500);
+    } else {
+        document.getElementById("salahSound").play();
+        nyawa--;
+        updateUI();
+
+        if (nyawa <= 0) {
+            gameOver();
+            return;
+        }
+
+        setStatus("❌ Salah, coba lagi!", "salah");
+    }
+}
+
+function gameOver() {
+    alert("💀 Nyawa habis! Game direset ke Level 1");
+    level = 1;
+    skor = 0;
+    nyawa = 5;
+    updateUI();
+    soalBaru();
+}
+    
+</script>
+
+</body>
+</html>

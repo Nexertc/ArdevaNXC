@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html, body{
+            max-width: 100vw;
+            padding: 0;
+            margin: 0;
+        }
+        body{
+            display: flex;
+           min-height: 250vh;
+            background-color: #0F172A;
+flex-direction: column;
+align-items: center;
+        }
+           
+        .container{
+            width: 100%;
+            height: 22vh;
+            background: aqua;            
+        }
+
+         .container2{
+            width: 90%;
+            height: 20vh;
+            background: white;
+            margin-top: 10vh;
+            border-radius: 1vh;            
+        }
+
+        .container3, .container4{
+            height: auto;
+            display: flex;
+            width: 100%;
+            margin-top: 5vh;
+            justify-content: center;
+            gap: 2.5vh;
+        }
+
+        .container4{
+            border-bottom: 1vw solid white;
+          padding-bottom: 10vh;
+        }
+
+
+
+        .item1{
+            width: 25vh;
+height: auto;
+padding: 2vh;
+align-content: center;
+background: white;
+margin-top: 5vh;
+border-radius: 1vh;
+text-align: center;
+        }
+
+        .item2{         
+            border: 0.3vw solid #3B82F6;
+            width: 12vh;
+            height: 18vh;
+            border-radius: 1vh;
+            overflow: auto;
+            overflow-y: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item3{
+            width: 25vh;
+height: auto;
+padding: 2vh;
+align-content: center;
+color: #3B82F6;
+margin-top: 13vh;
+border-radius: 1vh;
+text-align: center;
+border: 0.5vw solid #3B82F6;
+        }
+
+
+        .container img{
+            width: 100%;
+            height: 100%;
+        }
+
+          .container2 img{
+            width: 100%;
+            height: 100%;
+            border-radius: 1vh;
+        }
+
+    .item2 img{
+        height: 100%;
+        width: 100%;
+    }
+        
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="ebook.png">
+    </div>
+
+    <div class="item1">
+        E-Book Digital
+    </div>
+
+    <div class="container2">
+        <img src="ebookbg.jpeg" alt="ebookbg">
+    </div>
+
+
+     <div class="item3">
+            E-Book tentang perang
+        </div>
+
+    <div class="container3">
+    <div class="item2" onclick="window.location.href='ebook1.html'">
+        <img src="war.jpeg" alt="war">
+        
+        </div>       
+   
+     <div class="item2" onclick="window.location.href='ebook2.html'">
+        <img src="war2.jpeg" alt="war2">
+          
+    </div>
+
+    <div class="item2">
+        <img src="war3.jpeg" alt="war3">
+         
+    </div>
+</div>
+
+
+<div class="container4">
+    <div class="item2">
+       <img src="war4.jpeg" alt="wae4">
+    </div>
+
+     <div class="item2">
+           
+    </div>
+
+    <div class="item2">
+        
+    </div>
+</div>
+    
+</body>
+</html>

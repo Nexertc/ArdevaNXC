@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keamanan Sederhana</title>
+ <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+  <!-- Halaman Login -->
+  <div class="login-box" id="loginBox">
+    <h2>Masukkan Kode Untuk Membaca</h2>
+    <div class="input-wrapper">
+<textarea id="kode" placeholder="Masukkan kode..."></textarea>
+
+    </div>
+    <div class="btn1" onclick="cekKode()">Masuk</div>
+    <div class="btn2">Beli Kode</div>
+    <div class="msg" id="pesan"></div>
+    
+  </div>
+
+  
+  <div class="content" id="content">
+    <h2>🎉 Selamat Datang!</h2>
+    <p>Di negeri Aurania, rakyat hidup dalam damai. Sawah hijau terbentang, <br>
+      hutan subur, dan istana bercahaya <br>
+      berdiri megah di pusat kerajaan. Namun, kedamaian itu berubah <br>
+       ketika suatu malam langit tiba-tiba diselimuti awan hitam pekat. <br>
+        Bintang-bintang hilang, bulan tertutup, dan udara dipenuhi angin dingin yang membawa aroma kematian. <br><br>      
+        
+        Dari kegelapan itu muncullah Pasukan Bayangan, prajurit berzirah hitam dengan mata merah menyala. <br>
+        Mereka dipimpin oleh seorang raksasa berpedang berapi hitam bernama Jenderal Gelap, yang berambisi  <br>
+        menenggelamkan seluruh Aurania ke dalam kegelapan abadi. <br><br>
+
+Di desa kecil Luthira, seorang pemuda bernama Arka bekerja sebagai pandai besi bersama ayahnya. <br>
+Meski sering bermimpi menjadi ksatria, ia dianggap hanya anak biasa. Suatu malam, ketika membantu di bengkel, <br>
+Arka menemukan sebuah peti kuno berisi pedang bercahaya. Menurut legenda, pedang itu hanya bisa diangkat oleh hati <br> 
+yang murni. Saat Arka menggenggamnya, pedang tersebut menyala terang, menandakan bahwa dialah yang dipilih untuk  <br>
+menghadapi kegelapan. <br> <br>
+
+
+Dengan tekad baru, Arka meninggalkan desanya. Dalam perjalanannya ia bertemu Lira, seorang pemanah hutan yang  <br>
+menjaga alam dari perusak. Awalnya Lira meragukan kemampuan Arka, tetapi ketika melihat pedang bercahaya itu, <br>
+ ia percaya dan berjanji untuk menemaninya. Mereka kemudian bertemu Tomo, pria bertubuh besar yang ditakuti <br>
+ banyak orang, padahal hatinya lembut. Tomo pernah berjuang sendirian melawan pasukan bayangan demi melindungi  <br>
+ anak-anak desa. Arka dan Lira membantunya, hingga akhirnya Tomo bergabung. Perjalanan mereka berlanjut ke Hutan <br>
+  Senja, tempat mereka bertemu Nira, seorang penyihir muda yang mampu mengendalikan angin. Nira awalnya enggan <br>
+   membantu karena merasa gagal melindungi keluarganya di masa lalu, namun Arka meyakinkannya bahwa semua orang <br>
+   bisa menebus kesalahan. Ia pun bergabung. <br> <br>
+
+Pasukan Cahaya terbentuk, dan ujian pertama mereka datang ketika Gerbang Timur kerajaan diserang. Kota terbakar, <br>
+ rakyat panik, dan ribuan prajurit bayangan menyerbu. Arka memimpin dengan pedangnya, menebas musuh yang mendekat. <br>
+  Lira menembakkan panah api, Tomo menghantam tanah hingga retakannya menelan pasukan lawan, sementara Nira <br>
+   memanggil badai angin yang meniup musuh jauh ke belakang. Pertempuran itu berhasil dimenangkan, namun korban <br>
+    berjatuhan dan jelas bahwa ini hanyalah permulaan. <br> <br>
+
+Setelah itu mereka menemukan gulungan kuno di perpustakaan kerajaan. <br>
+Gulungan tersebut bercerita tentang ksatria-ksatria yang dulu mengalahkan bayangan, namun satu di antaranya  <br>
+jatuh ke dalam kegelapan. Dari situlah mereka tahu bahwa Jenderal Gelap sebenarnya dulunya adalah ksatria Aurania <br>
+ yang dikhianati. Saat itu pula, muncul pengkhianatan baru. Seorang bangsawan kerajaan membuka gerbang rahasia bagi <br>
+  pasukan bayangan, membuat kerajaan nyaris jatuh. Pasukan Cahaya berjuang mati-matian menutup celah itu, sementara <br>
+   Arka marah karena menyadari bahwa ancaman bukan hanya dari luar, tetapi juga dari dalam. <br> <br>
+
+
+
+</p>
+  </div>
+
+  <script>
+    
+    function cekKode() {
+      const kodeBenar = "12345"; // ganti dengan kode rahasia kamu
+      const input = document.getElementById("kode").value;
+      const pesan = document.getElementById("pesan");
+      const loginBox = document.getElementById("loginBox");
+      const content = document.getElementById("content");
+
+      if (input === kodeBenar) {
+        pesan.style.color = "green";
+        pesan.innerText = "✅ Kode benar, masuk...";
+        setTimeout(() => {
+          loginBox.style.display = "none";
+          content.style.display = "block";
+        }, 800);
+      } else {
+        pesan.style.color = "red";
+        pesan.innerText = "❌ Kode salah!";
+      }
+    }
+  </script>
+</body>
+</html>

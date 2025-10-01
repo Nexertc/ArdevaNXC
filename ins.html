@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e293b"/>
+<meta name="google-site-verification" content="qgzj2-HwMojIITzK_BIGjusPE5iRge1In08xhyiwhqo" />
+<link rel="icon" href="icon-192.png" type="image/png">
+  <title>Instal Zapquake</title>
+  <link rel="stylesheet" href="style2.css">
+<style>
+
+  #installBtn{
+    height: 100px;
+    margin-left: 20px;
+    margin-right:20px ;
+  }
+  
+  @media(min-width:1042px) {
+    #installBtn{
+      height: 300px;
+      width: 900px;
+      font-size: 50px;
+      border-radius: 16px;
+    }
+    
+    #installBtn img {
+  width: 90px;
+  height: 90px;
+  border-radius: 10px;
+  gap: 10px;
+  margin-left: 40px;
+margin-right: 10px;
+}
+  }
+</style>
+
+</head>
+<body>
+  
+
+    <div class="#installBtn" id="installBtn">
+      <img src="ZapQuake.png" alt="Install Icon">
+  Install Kalkulator ZapQuake
+    </div>
+
+  
+  
+  <script src="script.js"></script>
+  
+  
+   <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('✅ Service Worker terdaftar:', reg.scope))
+        .catch(err => console.error('❌ Gagal daftar Service Worker:', err));
+    }
+
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'block';
+
+      installBtn.addEventListener('click', () => {
+        installBtn.style.display = 'none';
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('✅ User menerima install');
+          } else {
+            console.log('❌ User batal install');
+          }
+          deferredPrompt = null;
+        });
+      });
+    });
+  </script>
+
+  
+</body>
+</html>

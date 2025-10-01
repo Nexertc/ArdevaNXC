@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keamanan Sederhana</title>
+ <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+  <!-- Halaman Login -->
+  <div class="login-box" id="loginBox">
+    <h2>Masukkan Kode Untuk Membaca</h2>
+    <div class="input-wrapper">
+<textarea id="kode" placeholder="Masukkan kode..."></textarea>
+
+    </div>
+    <div class="btn1" onclick="cekKode()">Masuk</div>
+    <div class="btn2">Beli Kode</div>
+    <div class="msg" id="pesan"></div>
+    
+  </div>
+
+  
+  <div class="content" id="content">
+    <h2>🎉 Selamat Datang!</h2>
+
+<p>Petualangan di Hutan Kabut
+<br><br><br>
+Bab 1 — Rasa Penasaran <br> <br>
+
+Di Desa Lembah Hijau, hidup seorang anak bernama Arga.
+ Sejak kecil ia terkenal berani dan selalu ingin tahu. 
+ Setiap kali duduk di pinggir sawah, matanya selalu 
+ tertuju ke arah utara, di mana berdiri sebuah hutan
+  lebat yang diselimuti kabut. Hutan itu dikenal dengan
+ nama Hutan Kabut. <br><br>
+
+Orang-orang desa sering memperingatkan agar tidak 
+mendekatinya. Konon, banyak orang yang pernah mencoba
+ masuk, tetapi tersesat dan tidak pernah kembali. 
+ Namun, bagi Arga, kisah itu hanya membuatnya semakin
+  penasaran. Ia merasa hutan itu menyimpan sesuatu yang 
+  lebih dari sekadar bahaya. <br><br>
+
+Pada suatu pagi, saat kabut masih tipis menutupi desa,
+ Arga memutuskan untuk memberanikan diri. Ia membawa
+  obor, sebungkus roti, sebotol air, dan sebilah pisau
+   kecil peninggalan kakeknya. Dengan langkah hati-hati, 
+   ia menapaki jalan menuju hutan yang selama ini hanya ia lihat dari jauh.
+<br><br><br>
+
+Bab 2 — Dalam Pelukan Kabut <br><br>
+
+Begitu melangkah masuk, suasana berubah. Udara menjadi
+ lebih lembap, sinar matahari terhalang pepohonan 
+ tinggi, dan suara burung hantu terdengar meski masih
+  siang. Kabut semakin pekat, membuat pandangan hanya
+   sejauh beberapa langkah saja.
+Meski takut, Arga terus berjalan. Ia merasa ada sesuatu
+ yang menuntunnya. Setelah lama menyusuri jalan 
+ setapak, ia mendengar suara gemericik air. 
+ Ia mengikuti suara itu dan menemukan sungai jernih 
+ yang airnya segar. Arga beristirahat sejenak, lalu
+  mengikuti aliran sungai. Semakin jauh berjalan, suara
+   deras air terdengar semakin jelas. Hingga akhirnya,
+    ia tiba di sebuah air terjun raksasa. <br> <br>
+
+Air terjun itu begitu indah, airnya jatuh 
+dari tebing tinggi dan membentuk pelangi kecil di 
+antara kabut. Namun yang paling mengejutkan, dari 
+balik tirai air itu terlihat cahaya biru berkilau. 
+Rasa penasaran Arga semakin membara, ia pun
+ memberanikan diri menembus derasnya air terjun.
+<br><br><br>
+
+Bab 3 — Gua Kristal <br><br>
+
+Di balik air terjun, ternyata ada gua besar dengan
+ dinding penuh kristal. Cahaya biru yang ia lihat
+  berasal dari sebuah batu raksasa di tengah ruangan.
+   Batu itu berdenyut perlahan, seolah-olah hidup. 
+   Dengan hati-hati, Arga mendekati batu itu dan 
+   menyentuh permukaannya. <br> <br>
+
+Tiba-tiba, gua bergetar. Dari dalam kabut, muncul
+ sosok naga raksasa dengan sisik berkilau seperti perak. Matanya tajam dan berkilat, suaranya dalam dan menggema.
+  Arga hampir menjatuhkan obornya karena terkejut.
+<br><br>
+“Anak muda, kau telah menunjukkan keberanian besar,”
+ suara naga itu terdengar. “Aku adalah penjaga Hutan
+  Kabut. Selama berabad-abad aku menunggu seseorang
+   yang pantas. Kini, kaulah orang itu. 
+   Kau akan menjadi penjaga baru hutan ini.”
+<br><br>
+Arga terdiam, jantungnya berdegup kencang.
+ Naga itu mendekat dan menyentuh dahi Arga 
+ dengan moncongnya. Seketika, tubuh Arga dipenuhi 
+ energi hangat, seakan ada kekuatan baru mengalir
+  dalam dirinya. Sebelum menghilang kembali ke kabut,
+   naga itu berpesan: “Ingatlah, petualanganmu baru 
+   saja dimulai.
+<span class="btn3" onclick="window.location.href='ebook2L.html'">
+  Selanjutnya
+</span>
+
+
+
+    
+      </div>
+
+  <script>
+    
+    function cekKode() {
+      const kodeBenar = "12345"; // ganti dengan kode rahasia kamu
+      const input = document.getElementById("kode").value;
+      const pesan = document.getElementById("pesan");
+      const loginBox = document.getElementById("loginBox");
+      const content = document.getElementById("content");
+
+      if (input === kodeBenar) {
+        pesan.style.color = "green";
+        pesan.innerText = "✅ Kode benar, masuk...";
+        setTimeout(() => {
+          loginBox.style.display = "none";
+          content.style.display = "block";
+        }, 800);
+      } else {
+        pesan.style.color = "red";
+        pesan.innerText = "❌ Kode salah!";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+  <style>
+    body{
+      background: #0f172a;
+     align-content: center;
+     min-height: 95vh;
+    }
+    
+    .container{
+ color: white;     
+  flex: 0 0 90%;
+  max-width: 100vw;
+  min-width: 270px; 
+  background: #1e293b;
+  padding: 5vw;
+  border-radius: 12px;
+  box-shadow: 0 0 5vw rgba(255, 255, 255, 0.1);
+  text-align: center;
+  margin-bottom: 10vw;
+  border: 0.5vw solid gold;
+    }
+    
+    
+    .btn1{
+  height: 40px;
+  min-height: 5vw;
+  padding: 1.5vw;
+  font-size: 4vw;
+  border-radius: 6px;
+  width: 97.5%;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  position: relative;
+  margin-top: 10px;
+  align-content: center;
+}
+
+
+.btn1 {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn1:hover{
+  background-color: gold;
+}
+h1{
+  font-size: 8vw;
+  font-style: italic;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Pilih Mode</h1>
+   <div class="btn1" onclick="window.location.href='easy.html'">Easy Mode</div>
+      <div class="btn1">Medium Mode</div>
+         <div class="btn1" onclick="window.location.href='hard.html'">Hard Mode</div>
+         
+        <div class="btn1" onclick="window.location.href='index.html'">Kembali</div>
+  </div>
+  
+</body>
+</html>
